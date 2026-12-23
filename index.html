@@ -121,7 +121,9 @@ svg.ring{transform:rotate(-90deg)}svg.ring circle{fill:none;stroke:var(--card2);
 .chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}.chk input{min-height:0;width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--ok)}.chk .md p{margin:2px 0 0}
 audio{display:block;width:100%;margin-top:10px}
 .days{display:flex;gap:6px;margin:0;padding:0;list-style:none}.days li{width:34px;text-align:center;font-size:13px;color:var(--mute)}.days i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:700}.days .on i{background:var(--ok);color:var(--card)}.days .now{color:var(--ink);font-weight:700}
-.duo{display:grid;gap:16px;margin-bottom:16px}.duo .panel{margin:0}.duo p{margin:0 0 12px}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}}
+.duo{display:grid;gap:16px;margin-bottom:16px}.duo .panel{margin:0}.duo p{margin:0 0 12px}.duo .ser{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}.ser h3{margin:0 0 4px}.duo .ser p{margin:0}
+.pl,.pr{display:grid;justify-items:center;gap:14px;width:100%}
+@media(min-width:700px){.pc{grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:36px;text-align:left}.pl{grid-row:1/3;align-self:center}.pc h3{align-self:end}.pr{justify-items:start;align-self:start}.pc .row{justify-content:flex-start}.pc .dial{width:210px;height:210px;text-align:center}.pc .lens,.pc .own{max-width:440px}.pc .own{grid-template-columns:repeat(3,1fr)}.pc .own label{display:grid;justify-content:start;gap:4px}.pc .snd{padding:0}}
 @media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two ol.steps{margin:0}.two ol.steps>li:first-child{border-top:0;padding-top:0}.two ol.steps>li:first-child::before{top:0}}
 @media(max-width:700px){.go{width:100%}.tp{padding-inline:14px}details.gr>summary{padding-inline:14px}#modes{gap:0}#modes button{padding:0 11px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="arn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--no)"/></marker></defs></svg>
@@ -243,7 +245,7 @@ const bk=(id,n)=>S.sub+id+'.'+n, bod=(id,n)=>get('body',bk(id,n))?.[0]||0, setBo
 const weak=()=>topics().flatMap(x=>x.body.map((_,n)=>[x.id,n])).filter(([i,n])=>bod(i,n)===1);
 function boost(){const n=streak(),[l,m]=day(),any=topics().some(x=>st(x));
   return`<div class="duo"><section class="panel" id="pcard">${pcard()}</section>
-  <section class="panel"><h3>${n?`${n} ${plural(n,'deň','dni','dní')} po sebe`:'Začni sériu dní'}</h3><p>Dnes: ${l} ${plural(l,'lekcia','lekcie','lekcií')}, ${m} min v pomodore.</p><ol class="days">${[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const w=['Ne','Po','Ut','St','Št','Pi','So'][d.getDay()];return`<li class="${on(o)?'on':''}${o?'':' now'}"><i>${on(o)?'✓':''}</i>${w}</li>`}).join('')}</ol></section></div>
+  <section class="panel ser"><div><h3>${n?`${n} ${plural(n,'deň','dni','dní')} po sebe`:'Začni sériu dní'}</h3><p>Dnes: ${l} ${plural(l,'lekcia','lekcie','lekcií')}, ${m} min v pomodore.</p></div><ol class="days">${[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const w=['Ne','Po','Ut','St','Št','Pi','So'][d.getDay()];return`<li class="${on(o)?'on':''}${o?'':' now'}"><i>${on(o)?'✓':''}</i>${w}</li>`}).join('')}</ol></section></div>
   ${practice(any)}`}
 
 function practice(any){const w=weak().length,L=[];
@@ -293,14 +295,14 @@ const pfull=()=>(PO.ph==='break'?brk():PO.len)*6e4, pleft=()=>!PO.ph?PO.len*6e4:
 const pname=()=>PO.left?'Pauza':{work:'Učenie',break:'Prestávka',done:'Koniec prestávky'}[PO.ph]||'Pripravené';
 const pcls=()=>(PO.ph==='break'||PO.ph==='done'?' brk':'')+(PO.left?' off':'');
 const dial='<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="prg" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 100"/></svg>';
-const pinfo=()=>`Prestávka ${PO.br} min, po 4 blokoch dlhá ${PO.lb} min.`;
+const pinfo=()=>PO.own?'Dlhá prestávka príde po 4 blokoch.':`Prestávka ${PO.br} min, po 4 blokoch dlhá ${PO.lb} min.`;
 function pcard(){const n=PO.d===dk()?PO.n:0,f=PO.ph==='break'||PO.ph==='done'?(n%4||(n?4:0)):n%4,run=PO.ph==='work';
-  return`<div class="pc${pcls()}"><h3>Pomodoro</h3><div class="dial">${dial}<div><b class="ptm" role="timer"></b><small>${pname()}</small></div></div>
-  <div class="dots" role="img" aria-label="Hotové bloky: ${f} zo 4">${[0,1,2,3].map(i=>`<i${i<f?' class="f"':''}></i>`).join('')}</div>
-  <div class="row">${!PO.ph?'<button id="pstart" class="main">Začať</button>':PO.ph==='done'?'<button id="pstart" class="main">Ďalší blok</button><button id="pstop">Skončiť</button>':run?`<button id="ppause" class="main">${PO.left?'Pokračovať':'Pauza'}</button><button id="pstop">Skončiť</button>`:'<button id="pstart" class="main">Učiť sa hneď</button><button id="pstop">Skončiť</button>'}</div>
+  return`<div class="pc${pcls()}"><h3>Pomodoro</h3><div class="pl"><div class="dial">${dial}<div><b class="ptm" role="timer"></b><small>${pname()}</small></div></div>
+  <div class="dots" role="img" aria-label="Hotové bloky: ${f} zo 4">${[0,1,2,3].map(i=>`<i${i<f?' class="f"':''}></i>`).join('')}</div></div>
+  <div class="pr"><div class="row">${!PO.ph?'<button id="pstart" class="main">Začať</button>':PO.ph==='done'?'<button id="pstart" class="main">Ďalší blok</button><button id="pstop">Skončiť</button>':run?`<button id="ppause" class="main">${PO.left?'Pokračovať':'Pauza'}</button><button id="pstop">Skončiť</button>`:'<button id="pstart" class="main">Učiť sa hneď</button><button id="pstop">Skončiť</button>'}</div>
   ${PO.ph?'':`<div class="lens" role="group" aria-label="Dĺžka bloku">${Object.keys(PL).map(a=>`<button data-len="${a}" aria-pressed="${!PO.own&&+a===PO.len}">${a} min</button>`).join('')}<button data-len="own" aria-pressed="${!!PO.own}">Vlastné</button></div>
   ${PO.own?`<div class="own">${Object.entries(OWN).map(([k,[t,m]])=>`<label for="own-${k}">${t}<span><input id="own-${k}" data-own="${k}" type="number" inputmode="numeric" min="1" max="${m}" value="${PO[k]}"> min</span></label>`).join('')}</div>`:''}<p class="mute" style="margin:0" id="pinfo">${pinfo()}</p>`}
-  <button id="psnd" class="snd">${PO.snd?'Vypnúť zvuk':'Zapnúť zvuk'}</button></div>`}
+  <button id="psnd" class="snd">${PO.snd?'Vypnúť zvuk':'Zapnúť zvuk'}</button></div></div>`}
 function pstart(){audio();if(PO.d!==dk()){PO.d=dk();PO.n=0}PO.ph='work';PO.end=Date.now()+PO.len*6e4;PO.left=0;if(PO.snd&&AC)chime(AC.currentTime+.05,[[659,0]]);psave();arm();pview()}
 function psnd(){PO.snd=!PO.snd;audio();psave();arm();if(PO.snd&&AC)chime(AC.currentTime+.05,GONG.work.slice(0,3));pview()}
 function ptick(){if((PO.ph==='work'||PO.ph==='break')&&!PO.left&&Date.now()>=PO.end){const was=PO.ph;
