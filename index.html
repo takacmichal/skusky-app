@@ -103,8 +103,12 @@ details.gr>summary{padding:14px 18px;font-weight:600;line-height:1.4}details.gr>
 .gq{font-weight:700;margin:0 0 10px;font-size:18px}.gr3{padding:0}
 .seg{display:flex;gap:8px;margin-bottom:14px}
 .more{margin-bottom:12px}.more .tools{margin:8px 0 0}
-.pomo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:8px;font-size:15px;font-weight:600}.pomo b{font-size:20px;font-variant-numeric:tabular-nums;min-width:58px}.pomo button{min-height:40px;font-size:15px;padding:0 12px}.pomo span{flex:1 1 auto}
-.pomo.brk b,.pomo.brk span{color:var(--ok)}
+.pomo{display:flex;align-items:center;gap:10px;padding-bottom:8px;font-size:15px;font-weight:600}.pomo .ptm{font-size:18px;font-variant-numeric:tabular-nums}.pomo span{color:var(--mute);flex:1}.pomo svg{width:26px;height:26px;flex:none}.pomo button{min-height:44px;font-size:15px;padding:0 12px;border:0;background:none;color:var(--acc);font-weight:600}
+.ring{transform:rotate(-90deg)}.ring circle{fill:none;stroke:var(--card2);stroke-width:8}.ring .prg{stroke:var(--acc);stroke-linecap:round}.brk .ring .prg{stroke:var(--ok)}.off .ring .prg{opacity:.45}
+.pc{display:grid;justify-items:center;gap:14px;text-align:center}.pc h3{margin:0;justify-self:start}.dial{position:relative;width:188px;height:188px}.dial svg{width:100%;height:100%;display:block}.dial div{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.dial .ptm{font-size:44px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.dial small{font-size:15px;color:var(--mute);font-weight:600}.brk .dial small{color:var(--ok)}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}.dots .f{background:var(--acc);border-color:var(--acc)}
+.pc .row{justify-content:center}.lens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:290px}.lens button{padding:0 6px;font-size:15px}.pc .main{min-width:150px}.pc .snd{border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;min-height:44px}
 .days{display:flex;gap:6px;margin:0;padding:0;list-style:none}.days li{width:34px;text-align:center;font-size:13px;color:var(--mute)}.days i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:700}.days .on i{background:var(--ok);color:var(--card)}.days .now{color:var(--ink);font-weight:700}
 .duo{display:grid;gap:16px;margin-bottom:16px}.duo .panel{margin:0}.duo p{margin:0 0 12px}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}}
 @media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two ol.steps{margin:0}.two ol.steps>li:first-child{border-top:0;padding-top:0}.two ol.steps>li:first-child::before{top:0}}
@@ -212,7 +216,7 @@ function viewHome(){const T=topics(),{rep,fresh,nw,q}=today(),k=daysLeft(),nx=q[
   ${nx?`<button class="main go" data-topic="${esc(nx.id)}">${q.length?'Začať':'Pokračovať'}: ${esc(lab(nx))}</button>`:''}
   <div class="prog"><span>Viem ${c[3]} z ${T.length} tém</span><span class="mute">${c[2]?c[2]+' skoro':''}${c[2]&&c[1]?', ':''}${c[1]?c[1]+' neviem':''}</span></div><div class="bar"><i style="width:${c[3]/T.length*100}%"></i><u style="width:${c[2]/T.length*100}%"></u><b style="width:${c[1]/T.length*100}%"></b></div>
   <label class="term" for="date">Termín skúšky <input type="date" id="date" value="${esc(get('nastavenia','termin-'+S.sub)?.[0]||'')}">${k===null?'<span class="mute">Podľa neho rozdelím témy na dni.</span>':''}</label></section>${boost()}
-  <div class="tools"><h3 style="margin:8px 0;flex:1 1 160px">Všetky témy</h3><input type="search" id="tf" placeholder="Hľadať tému" aria-label="Hľadať tému" value="${esc(S.tf)}"></div><div id="tl"></div>`;list(nx)}
+  <div class="tools"><h3 style="margin:8px 0;flex:1 1 160px">Všetky témy</h3><input type="search" id="tf" placeholder="Hľadať tému" aria-label="Hľadať tému" value="${esc(S.tf)}"></div><div id="tl"></div>`;list(nx);ptick()}
 function list(nx){const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),f=n(S.tf.trim()),T=topics();
   $('tl').innerHTML=[...new Set(T.map(x=>x.g))].map(g=>{const G=T.filter(x=>x.g===g),V=G.filter(x=>!f||n(x.id+' '+x.t).includes(f));if(!V.length)return'';
     return`<details class="gr"${f||nx?.g===g?' open':''}><summary><span>${G.filter(x=>st(x)===3).length}/${G.length}</span>${esc(g)}</summary>${V.map(x=>`<a class="tp s${st(x)}" href="#v-${S.sub}-${esc(x.id)}"><i></i>${S.sub==='apcd'?'<b></b>':`<b>${esc(x.id)}</b>`}<span>${esc(x.t)}</span><em>${['','neviem','skoro','viem'][st(x)]}</em></a>`).join('')}</details>`}).join('')||'<p class="mute">Takú tému som nenašiel.</p>'}
@@ -223,28 +227,49 @@ const day=(o=0)=>get('dni',dk(o))||[0,0], on=o=>day(o)[0]>0||day(o)[1]>0;
 const addDay=(l,m)=>{const[a,b]=day();put('dni',dk(),[a+l,b+m])};
 function streak(){let n=0,o=on(0)?0:1;while(on(o)){n++;o++}return n}
 function boost(){const n=streak(),[l,m]=day(),any=topics().some(x=>st(x));
-  return`<div class="duo"><section class="panel"><h3>Pomodoro</h3><p>Učíš sa v krátkych blokoch s prestávkou. Mobil odlož bokom.</p><div class="row"><button id="pstart"${PO.ph&&PO.ph!=='done'?' disabled':''}>${PO.ph&&PO.ph!=='done'?'Časovač beží hore':'Spustiť '+PO.len+' minút'}</button><select id="plen" aria-label="Dĺžka bloku"${PO.ph?' disabled':''}>${Object.entries(PL).map(([a,b])=>`<option value="${a}"${+a===PO.len?' selected':''}>${a} + ${b} min</option>`).join('')}</select></div></section>
+  return`<div class="duo"><section class="panel" id="pcard">${pcard()}</section>
   <section class="panel"><h3>${n?`${n} ${plural(n,'deň','dni','dní')} po sebe`:'Začni sériu dní'}</h3><p>Dnes: ${l} ${plural(l,'lekcia','lekcie','lekcií')}, ${m} min v pomodore.</p><ol class="days">${[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const w=['Ne','Po','Ut','St','Št','Pi','So'][d.getDay()];return`<li class="${on(o)?'on':''}${o?'':' now'}"><i>${on(o)?'✓':''}</i>${w}</li>`}).join('')}</ol></section></div>
   ${any?'<section class="panel"><h3>Rýchle opakovanie</h3><p style="margin:0 0 12px">10 náhodných hesiel z tém, ktoré si už prešiel. Zaberie pár minút.</p><button data-mode="rychle">Opakovať 10 hesiel</button></section>':''}`}
 
 /* ---------- pomodoro ---------- */
 const PL={15:3,25:5,50:10};
-let PO={ph:'',end:0,left:0,n:0,len:25,d:''},AC;
+let PO={ph:'',end:0,left:0,n:0,len:25,d:'',snd:true},AC;
 try{PO={...PO,...JSON.parse(localStorage.getItem('skusky-pomo')||'{}')}}catch{}
 const psave=()=>{try{localStorage.setItem('skusky-pomo',JSON.stringify(PO))}catch{}};
 const brk=()=>PO.n%4===0?PL[PO.len]*3:PL[PO.len];
-function beep(){try{[0,.25,.5].forEach(t=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=660;g.gain.setValueAtTime(.15,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+.2);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.2)})}catch{}try{navigator.vibrate?.(300)}catch{}}
-function pstart(){try{AC??=new AudioContext();AC.resume()}catch{}if(PO.d!==dk()){PO.d=dk();PO.n=0}PO.ph='work';PO.end=Date.now()+PO.len*6e4;PO.left=0;psave();pview();if(S.mode==='prehlad')viewHome()}
-function ptick(){if(PO.ph&&!PO.left&&PO.ph!=='done'&&Date.now()>=PO.end){
-    if(PO.ph==='work'){PO.n++;addDay(0,PO.len);PO.ph='break';PO.end+=brk()*6e4;if(Date.now()>=PO.end)PO.ph='done'}else PO.ph='done';
-    psave();beep();pview();if(S.mode==='prehlad'&&document.activeElement?.id!=='date'&&$('tl'))viewHome()}
-  const b=$('ptime');if(!b){document.title='Príprava na skúšky';return}
-  const s=Math.max(0,Math.ceil((PO.left||PO.end-Date.now())/1000)),t=(s/60|0)+':'+String(s%60).padStart(2,'0');b.textContent=t;document.title=t+(PO.ph==='work'?' učenie':' prestávka')}
-function pview(){const e=$('pomo'),w=PO.ph==='work';e.className='w'+(PO.ph?' pomo':'')+(PO.ph&&!w?' brk':'');
-  e.innerHTML=!PO.ph?'':PO.ph==='done'?`<span>Prestávka skončila.</span><button id="pstart" class="main">Ďalších ${PO.len} minút</button><button id="pstop">Skončiť</button>`
-  :`<b id="ptime" role="timer"></b><span>${w?'Učenie':'Prestávka'}, ${w?PO.n+1:PO.n}. blok</span>${w?`<button id="ppause">${PO.left?'Pokračovať':'Pauza'}</button>`:'<button id="pstart">Preskočiť</button>'}<button id="pstop">Skončiť</button>`;ptick()}
-function ppause(){if(PO.left){PO.end=Date.now()+PO.left;PO.left=0}else PO.left=Math.max(1,PO.end-Date.now());psave();pview()}
-function pstop(){PO.ph='';PO.left=0;psave();pview();if(S.mode==='prehlad')viewHome()}
+let armed=null;
+function audio(){try{if(!AC){if(navigator.audioSession)navigator.audioSession.type='playback';AC=new AudioContext()}if(AC.state!=='running')AC.resume()}catch{}}
+/* gong: každý tón má základ a dva tichšie vyššie tóny, doznieva asi sekundu */
+function chime(at,notes){const out=[];try{notes.forEach(([f,t])=>[[1,.32],[2,.12],[3,.05]].forEach(([k,v])=>{const o=AC.createOscillator(),g=AC.createGain(),b=at+t;o.frequency.value=f*k;g.gain.setValueAtTime(.0001,b);g.gain.exponentialRampToValueAtTime(v,b+.015);g.gain.exponentialRampToValueAtTime(.0001,b+1.3/k);o.connect(g).connect(AC.destination);o.start(b);o.stop(b+1.4);out.push(o)}))}catch{}return out}
+const GONG={work:[[523,0],[659,.28],[784,.56],[523,1.5],[659,1.78],[784,2.06]],break:[[784,0],[523,.35],[784,1.3],[523,1.65]]};
+function disarm(){armed?.o.forEach(o=>{try{o.stop()}catch{}});armed=null}
+/* zvuk naplánujem dopredu, aby zaznel načas aj v karte na pozadí */
+function arm(){disarm();if(!AC||!PO.snd||PO.left||!GONG[PO.ph])return;const at=AC.currentTime+Math.max(0,(PO.end-Date.now())/1000);armed={at,o:chime(at,GONG[PO.ph])}}
+function ring(ph){if(PO.snd&&AC&&!(armed&&armed.at<=AC.currentTime+.6)){disarm();chime(AC.currentTime+.05,GONG[ph])}armed=null;if(navigator.userActivation?.hasBeenActive)try{navigator.vibrate?.([300,150,300])}catch{}}
+addEventListener('pointerdown',()=>{if(PO.ph==='work'||PO.ph==='break'){const had=AC?.state==='running';audio();if(!had)arm()}},true);
+const pfull=()=>(PO.ph==='break'?brk():PO.len)*6e4, pleft=()=>!PO.ph?PO.len*6e4:PO.ph==='done'?0:Math.max(0,PO.left||PO.end-Date.now());
+const pname=()=>PO.left?'Pauza':{work:'Učenie',break:'Prestávka',done:'Koniec prestávky'}[PO.ph]||'Pripravené';
+const pcls=()=>(PO.ph==='break'||PO.ph==='done'?' brk':'')+(PO.left?' off':'');
+const dial='<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="prg" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 100"/></svg>';
+function pcard(){const n=PO.d===dk()?PO.n:0,f=PO.ph==='break'||PO.ph==='done'?(n%4||(n?4:0)):n%4,run=PO.ph==='work';
+  return`<div class="pc${pcls()}"><h3>Pomodoro</h3><div class="dial">${dial}<div><b class="ptm" role="timer"></b><small>${pname()}</small></div></div>
+  <div class="dots" role="img" aria-label="Hotové bloky: ${f} zo 4">${[0,1,2,3].map(i=>`<i${i<f?' class="f"':''}></i>`).join('')}</div>
+  <div class="row">${!PO.ph?'<button id="pstart" class="main">Začať</button>':PO.ph==='done'?'<button id="pstart" class="main">Ďalší blok</button><button id="pstop">Skončiť</button>':run?`<button id="ppause" class="main">${PO.left?'Pokračovať':'Pauza'}</button><button id="pstop">Skončiť</button>`:'<button id="pstart" class="main">Učiť sa hneď</button><button id="pstop">Skončiť</button>'}</div>
+  ${PO.ph?'':`<div class="lens" role="group" aria-label="Dĺžka bloku">${Object.keys(PL).map(a=>`<button data-len="${a}" aria-pressed="${+a===PO.len}">${a} min</button>`).join('')}</div>`}
+  <button id="psnd" class="snd">${PO.snd?'Vypnúť zvuk':'Zapnúť zvuk'}</button></div>`}
+function pstart(){audio();if(PO.d!==dk()){PO.d=dk();PO.n=0}PO.ph='work';PO.end=Date.now()+PO.len*6e4;PO.left=0;if(PO.snd&&AC)chime(AC.currentTime+.05,[[659,0]]);psave();arm();pview()}
+function psnd(){PO.snd=!PO.snd;audio();psave();arm();if(PO.snd&&AC)chime(AC.currentTime+.05,GONG.work.slice(0,3));pview()}
+function ptick(){if((PO.ph==='work'||PO.ph==='break')&&!PO.left&&Date.now()>=PO.end){const was=PO.ph;
+    if(was==='work'){PO.n++;addDay(0,PO.len);PO.ph='break';PO.end+=brk()*6e4;if(Date.now()>=PO.end)PO.ph='done'}else PO.ph='done';
+    psave();ring(was);if(PO.ph==='break')arm()
+    if(S.mode==='prehlad'&&document.activeElement?.id!=='date'&&$('tl'))viewHome();pview();return}
+  const l=pleft(),s=Math.ceil(l/1000),t=(s/60|0)+':'+String(s%60).padStart(2,'0'),q=Math.max(0,l/pfull()*100);
+  document.querySelectorAll('.ptm').forEach(b=>b.textContent=t);document.querySelectorAll('.prg').forEach(c=>{c.setAttribute('stroke-dasharray',q+' 100');c.style.visibility=q>.2?'':'hidden'});
+  document.title=PO.ph==='work'||PO.ph==='break'?t+' '+pname().toLowerCase():PO.ph==='done'?'Prestávka skončila':'Príprava na skúšky'}
+function pview(){const e=$('pomo'),home=S.mode==='prehlad',c=$('pcard'),bar=PO.ph&&!home;if(c)c.innerHTML=pcard();
+  e.className='w'+(bar?' pomo'+pcls():'');e.innerHTML=!bar?'':dial+`<b class="ptm" role="timer"></b><span>${pname()}</span>`+(PO.ph==='work'?`<button id="ppause">${PO.left?'Pokračovať':'Pauza'}</button>`:`<button id="pstart">${PO.ph==='done'?'Ďalší blok':'Preskočiť'}</button>`)+'<button id="pstop">Skončiť</button>';ptick()}
+function ppause(){audio();if(PO.left){PO.end=Date.now()+PO.left;PO.left=0}else PO.left=Math.max(1,PO.end-Date.now());psave();arm();pview()}
+function pstop(){PO.ph='';PO.left=0;psave();disarm();pview()}
 setInterval(ptick,500);
 
 /* ---------- rýchle opakovanie ---------- */
@@ -347,7 +372,7 @@ async function viewNotes(){const N=await load('notes',S.sub);if(S.mode!=='poznam
   const go=d=>{location.hash=N[i+d].id;scrollTo(0,0)};if($('prev'))$('prev').onclick=()=>go(-1);if($('next'))$('next').onclick=()=>go(1)}
 
 /* ---------- smerovanie ---------- */
-async function render(){facts();
+async function render(){facts();pview();
   try{if(!data.cards[S.sub]){$('view').innerHTML='<p>Načítavam…</p>';await load('cards',S.sub)}
     if(S.mode==='prehlad'){await load('explain',S.sub);if(S.mode==='prehlad')viewHome()}else if(S.mode==='karty'){if(!S.queue.length&&!S.hist.length)build();viewCards()}
     else if(S.mode==='testy')await viewTests();else if(S.mode==='ustna'){await load('explain',S.sub);await viewDraw()}else if(S.mode==='rychle'){await load('explain',S.sub);viewQuick()}else if(S.mode==='vysvetlenia')await viewEx();else await viewNotes()}
@@ -369,11 +394,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.step){S.step=+d.step;S.shown=[];viewEx();scrollTo(0,0)}
   else if(d.cue){const n=+d.cue;S.shown=S.shown.includes(n)?S.shown.filter(q=>q!==n):[...S.shown,n];viewEx().then(()=>document.querySelector(`[data-cue="${n}"]`)?.focus())}
   else if(d.t)rateTopic(+d.t)
+  else if(d.len){PO.len=+d.len;psave();pview()}
   else if(d.mode){if(d.mode==='rychle')S.qk=null;S.mode=d.mode;S.end=0;go()}
     else({show,undo,skip:()=>{S.queue.push(S.queue.shift());stage()},r0:()=>rate(0),r1:()=>rate(1),r2:()=>rate(2),
-    pstart,ppause,pstop,qshow:()=>{S.qk.open=true;viewQuick()},qno:()=>qrate(false),qyes:()=>qrate(true),qnew:()=>{S.qk=null;viewQuick()},all:()=>{S.pick='vsetky';build();viewCards()},mix:()=>{S.mix=!S.mix;build();viewCards()},again:drawNow,
+    pstart,ppause,pstop,psnd,qshow:()=>{S.qk.open=true;viewQuick()},qno:()=>qrate(false),qyes:()=>qrate(true),qnew:()=>{S.qk=null;viewQuick()},all:()=>{S.pick='vsetky';build();viewCards()},mix:()=>{S.mix=!S.mix;build();viewCards()},again:drawNow,
     run:()=>{S.end=S.end?0:Date.now()+d.min*6e4;b.textContent=S.end?'Zastaviť čas':'Spustiť '+d.min+' minút'}})[b.id]?.()});
-document.addEventListener('change',e=>{const v=e.target.value;({plen:()=>{PO.len=+v;psave();viewHome()},date:()=>{put('nastavenia','termin-'+S.sub,[v]);viewHome()},deck:()=>{S.deck[S.sub]=v;build();stage()},pick:()=>{S.pick=v;build();stage()},test:()=>{S.test[S.sub]=v;S.end=0;viewTests()},note:()=>{location.hash=v}})[e.target.id]?.()});
+document.addEventListener('change',e=>{const v=e.target.value;({date:()=>{put('nastavenia','termin-'+S.sub,[v]);viewHome()},deck:()=>{S.deck[S.sub]=v;build();stage()},pick:()=>{S.pick=v;build();stage()},test:()=>{S.test[S.sub]=v;S.end=0;viewTests()},note:()=>{location.hash=v}})[e.target.id]?.()});
 document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;stage()}else if(e.target.id==='tf'){S.tf=e.target.value;list(today().q[0]||today().nw[0])}});
 document.addEventListener('keydown',e=>{if(S.mode!=='karty'||S.find.trim().length>1||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|SUMMARY/.test(e.target.tagName))return;
   if(e.key===' '&&!(e.target.tagName==='BUTTON'&&e.target.id!=='show')){e.preventDefault();if(!S.open&&S.queue.length)show()}
