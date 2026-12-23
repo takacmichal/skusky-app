@@ -66,6 +66,7 @@ blockquote{margin:12px 0;padding-left:16px;border-left:1px solid var(--line)}
 @media(hover:none){kbd{display:none}}
 @media(max-width:700px){.sum{flex-wrap:nowrap;font-size:14.5px;line-height:1.35;padding:8px 12px}.sum button{font-size:14px;padding:0 12px;flex:none}body{font-size:16.5px}.panel,.paper{padding:18px 16px}.front,.ans{padding-inline:18px}.grade{padding:0 18px 20px}}
 .panel .md{overflow-wrap:anywhere}
+.panel .md :is(td,th){overflow-wrap:break-word}
 .viz{display:block;width:100%;max-width:500px;height:auto;margin:0 auto}
 .viz text{fill:var(--ink);font:14px Inter,system-ui,sans-serif}.viz .h{font-weight:700}.viz .m{fill:var(--mute)}.viz .s{font-size:12.5px}.viz .mid{text-anchor:middle}.viz .end{text-anchor:end}
 .viz text.a,.viz tspan.a{fill:var(--acc);font-weight:600}.viz text.o,.viz tspan.o{fill:var(--ok);font-weight:600}.viz text.n,.viz tspan.n{fill:var(--no);font-weight:600}
@@ -108,7 +109,7 @@ details.gr>summary{padding:14px 18px;font-weight:600;line-height:1.4}details.gr>
 .seg{display:flex;gap:8px;margin-bottom:14px}
 .more{margin-bottom:12px}.more .tools{margin:8px 0 0}
 .pomo{display:flex;align-items:center;gap:10px;padding-bottom:8px;font-size:15px;font-weight:600}.pomo .ptm{font-size:18px;font-variant-numeric:tabular-nums}.pomo span{color:var(--mute);flex:1}.pomo svg{width:26px;height:26px;flex:none}.pomo button{min-height:44px;font-size:15px;padding:0 12px;border:0;background:none;color:var(--acc);font-weight:600}
-.ring{transform:rotate(-90deg)}.ring circle{fill:none;stroke:var(--card2);stroke-width:8}.ring .prg{stroke:var(--acc);stroke-linecap:round}.brk .ring .prg{stroke:var(--ok)}.off .ring .prg{opacity:.45}
+svg.ring{transform:rotate(-90deg)}svg.ring circle{fill:none;stroke:var(--card2);stroke-width:8}svg.ring .prg{stroke:var(--acc);stroke-linecap:round}.brk svg.ring .prg{stroke:var(--ok)}.off svg.ring .prg{opacity:.45}
 .pc{display:grid;justify-items:center;gap:14px;text-align:center}.pc h3{margin:0;justify-self:start}.dial{position:relative;width:188px;height:188px}.dial svg{width:100%;height:100%;display:block}.dial div{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
 .dial .ptm{font-size:44px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.dial small{font-size:15px;color:var(--mute);font-weight:600}.brk .dial small{color:var(--ok)}
 .dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}.dots .f{background:var(--acc);border-color:var(--acc)}
