@@ -49,7 +49,7 @@ kbd{font:inherit;font-size:13px;opacity:.75;font-weight:400;margin-left:8px}
 #r0{background:var(--nobg);color:var(--no)}#r1{background:var(--wabg);color:var(--wa)}#r2{background:var(--okbg);color:var(--ok)}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}.nav2 button{flex:1;max-width:220px}
 .md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}.md ul,.md ol{padding-left:22px}.md li{margin:5px 0}
-.md a,.md li>strong:first-child{color:var(--acc)}
+.call a,.md a,.md li>strong:first-child{color:var(--acc)}
 .md h2{font-size:23px;margin:32px 0 10px}
 .md code{background:var(--card2);padding:1px 6px;border-radius:6px;font:13.5px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .md pre{background:var(--card2);padding:12px 14px;border-radius:10px;overflow-x:auto}.md pre code{background:none;padding:0;overflow-wrap:normal}
@@ -109,6 +109,12 @@ details.gr>summary{padding:14px 18px;font-weight:600;line-height:1.4}details.gr>
 .dial .ptm{font-size:44px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.dial small{font-size:15px;color:var(--mute);font-weight:600}.brk .dial small{color:var(--ok)}
 .dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}.dots .f{background:var(--acc);border-color:var(--acc)}
 .pc .row{justify-content:center}.lens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:290px}.lens button{padding:0 6px;font-size:15px}.pc .main{min-width:150px}.pc .snd{border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;min-height:44px}
+.mini{display:flex;gap:8px;margin-top:10px}.mini button{min-height:44px;font-size:15px;padding:0 14px}.mini .no[aria-pressed=true]{background:var(--nobg);border-color:var(--no);color:var(--no)}.mini .ok[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.prac{list-style:none;margin:0;padding:0}.prac li{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding:12px 0}.prac li:first-child{border-top:0;padding-top:0}.prac li:last-child{padding-bottom:0}.prac p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}.prac button{flex:none}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px}.guide>summary{padding:14px 24px;font-weight:700;font-size:18px}.guide ol{margin:0;padding:0 24px 18px 46px}.guide li{margin:8px 0}
+.pick{display:block;width:100%;text-align:left;padding:12px 16px;margin-bottom:8px;line-height:1.45}.pick.bad{background:var(--nobg);border-color:var(--no)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}.chk input{min-height:0;width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--ok)}.chk .md p{margin:2px 0 0}
+audio{display:block;width:100%;margin-top:10px}
 .days{display:flex;gap:6px;margin:0;padding:0;list-style:none}.days li{width:34px;text-align:center;font-size:13px;color:var(--mute)}.days i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:700}.days .on i{background:var(--ok);color:var(--card)}.days .now{color:var(--ink);font-weight:700}
 .duo{display:grid;gap:16px;margin-bottom:16px}.duo .panel{margin:0}.duo p{margin:0 0 12px}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}}
 @media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two ol.steps{margin:0}.two ol.steps>li:first-child{border-top:0;padding-top:0}.two ol.steps>li:first-child::before{top:0}}
@@ -128,11 +134,11 @@ const SUB={
  apcd:{n:'APCD',f:'Písomná, 2 hodiny, 60 bodov, treba aspoň 31. Vzorce, odvodenia, schémy a malé výpočty. Kalkulačka áno, mobil nie.'},
  aispu:{n:'AISPU',f:'Ústna. Prednášky v dvoch okruhoch. K tomu tréning praktickej časti na Azure. Okruhy a úlohy sú zostavené z materiálov, nie sú oficiálne.'},
  oz:{n:'OZ',f:'Ústna. Žrebuješ po jednej otázke z troch okruhov a máš 15 minút na písomnú prípravu.'}};
-const MODES={prehlad:1,vysvetlenia:1,karty:1,testy:1,ustna:1,rychle:1};
+const MODES={prehlad:1,vysvetlenia:1,karty:1,testy:1,ustna:1,rychle:1,zorad:1};
 const TABS=[['prehlad','Učiť sa'],['karty','Kartičky'],['skuska','Skúška']];
 const IV=[0,0,1,3,7,16,35], DAY=864e5;
 const S={sub:'oz',mode:'prehlad',deck:{},pick:'dnes',find:'',mix:false,test:{},note:{},ex:{},step:0,shown:[],tf:'',queue:[],open:false,hist:[],draw:null,end:0};
-const data={cards:{},tests:{},notes:{},explain:{}};
+const data={cards:{},tests:{},notes:{},explain:{},steps:{aispu:{}}};
 
 /* ---------- pokrok: účet (db) + kópia v prehliadači ---------- */
 let P={}, base=null, db=null, synced=false; const timers={}, busy={};
@@ -197,7 +203,7 @@ const isDue=c=>box(c)===0||due(c)<=Date.now();
 /* ---------- hlavička ---------- */
 function facts(){
   $('subj').innerHTML=Object.entries(SUB).map(([k,v])=>`<button data-sub="${k}" aria-current="${k===S.sub}">${v.n}</button>`).join('');
-  const tab={vysvetlenia:'prehlad',rychle:'prehlad',testy:'skuska',ustna:'skuska'}[S.mode]||S.mode;
+  const tab={vysvetlenia:'prehlad',rychle:'prehlad',zorad:'prehlad',testy:'skuska',ustna:'skuska'}[S.mode]||S.mode;
   $('modes').innerHTML=TABS.map(([k,v])=>`<button data-mode="${k==='skuska'?(S.sub==='apcd'?'testy':'ustna'):k}" aria-current="${k===tab}">${v}</button>`).join('')}
 
 /* ---------- prehľad ---------- */
@@ -226,10 +232,40 @@ const dk=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYea
 const day=(o=0)=>get('dni',dk(o))||[0,0], on=o=>day(o)[0]>0||day(o)[1]>0;
 const addDay=(l,m)=>{const[a,b]=day();put('dni',dk(),[a+l,b+m])};
 function streak(){let n=0,o=on(0)?0:1;while(on(o)){n++;o++}return n}
+const bk=(id,n)=>S.sub+id+'.'+n, bod=(id,n)=>get('body',bk(id,n))?.[0]||0, setBod=(id,n,v)=>put('body',bk(id,n),[v]);
+const weak=()=>topics().flatMap(x=>x.body.map((_,n)=>[x.id,n])).filter(([i,n])=>bod(i,n)===1);
+const HOW={oz:['Pred skúškou si v záložke <b>Skúška</b> vytiahni otázky a odpovedaj nahlas, ako pred skúšajúcim. Pri okruhu 3 trénuj hlavne <b>Zoraď kroky</b>.'],
+ apcd:['Skúška je písomná, preto v kroku „Skús sám“ píš rukou, aj vzorce. Pred skúškou si daj celý test nanečisto na 2 hodiny.'],
+ aispu:['Pred skúškou si v záložke <b>Skúška</b> vytiahni otázky a odpovedaj nahlas. Úlohy na Azure si aspoň raz naozaj vyskúšaj.']};
+const guide=any=>`<details class="guide"${any?'':' open'}><summary>Ako sa s tým učiť</summary><ol><li>Zapni <b>Pomodoro</b> a klikni hore na <b>Začať</b>. Za jeden blok zvládneš 2 až 3 lekcie.</li><li>V kroku „Skús sám“ najprv odpovedz bez pozerania, až potom ťukni na heslo. Práve toto vybavovanie z hlavy ťa naučí najviac.</li><li>Pri každom hesle poctivo označ <b>Viem</b> alebo <b>Neviem</b>. Z tých druhých vzniknú tvoje slabé miesta.</li><li>Na konci dňa si daj <b>slabé miesta</b> alebo rýchle opakovanie. Na druhý deň sa ti staré témy vrátia samé.</li><li>${HOW[S.sub][0]}</li></ol></details>`;
 function boost(){const n=streak(),[l,m]=day(),any=topics().some(x=>st(x));
-  return`<div class="duo"><section class="panel" id="pcard">${pcard()}</section>
+  return`${any?'':guide(any)}<div class="duo"><section class="panel" id="pcard">${pcard()}</section>
   <section class="panel"><h3>${n?`${n} ${plural(n,'deň','dni','dní')} po sebe`:'Začni sériu dní'}</h3><p>Dnes: ${l} ${plural(l,'lekcia','lekcie','lekcií')}, ${m} min v pomodore.</p><ol class="days">${[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const w=['Ne','Po','Ut','St','Št','Pi','So'][d.getDay()];return`<li class="${on(o)?'on':''}${o?'':' now'}"><i>${on(o)?'✓':''}</i>${w}</li>`}).join('')}</ol></section></div>
-  ${any?'<section class="panel"><h3>Rýchle opakovanie</h3><p style="margin:0 0 12px">10 náhodných hesiel z tém, ktoré si už prešiel. Zaberie pár minút.</p><button data-mode="rychle">Opakovať 10 hesiel</button></section>':''}`}
+  ${practice(any)}${any?guide(any):''}`}
+
+function practice(any){const w=weak().length,L=[];
+  if(w)L.push(['Slabé miesta',`${w} ${plural(w,'bod, ktorý nevieš','body, ktoré nevieš','bodov, ktoré nevieš')}.`,'<button data-mode="rychle" data-weak="1" class="main">Precvičiť</button>']);
+  if(any)L.push(['Rýchle opakovanie','10 hesiel z tém, ktoré už máš za sebou.','<button data-mode="rychle">Opakovať</button>']);
+  if(S.sub!=='aispu')L.push(['Zoraď kroky','Poskladaj postup algoritmu v správnom poradí.','<button data-mode="zorad">Skladať</button>']);
+  return L.length?`<section class="panel"><h3>Precvičovanie</h3><ul class="prac">${L.map(([a,b,c])=>`<li><div><b>${a}</b><p>${b}</p></div>${c}</li>`).join('')}</ul></section>`:''}
+
+/* ---------- zoraď kroky ---------- */
+const mixed=n=>{const a=[...Array(n).keys()];do{for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));return a};
+function zstart(id){const M=data.steps[S.sub],K=topics().map(x=>x.id).filter(i=>M[i]);if(!M[id]){const o=K.filter(i=>i!==S.zr?.id);id=o[Math.random()*o.length|0]}S.zr={id,o:mixed(M[id].length),n:0,err:0,bad:-1}}
+function viewOrder(){const M=data.steps[S.sub];if(!S.zr||!M[S.zr.id])zstart();const Z=S.zr,A=M[Z.id],x=topics().find(t=>t.id===Z.id),end=Z.n===A.length;
+  $('view').innerHTML=`<div class="back"><a href="#${S.sub}-prehlad">← Všetky témy</a><span>${Z.n} z ${A.length}</span></div><div class="tools"><select id="zsel" aria-label="Algoritmus">${topics().filter(t=>M[t.id]).map(t=>`<option value="${esc(t.id)}"${t.id===Z.id?' selected':''}>${esc(lab(t))}</option>`).join('')}</select></div>
+  <section class="panel"><h2>${end?(Z.err?`Hotovo, ${Z.err} ${plural(Z.err,'chyba','chyby','chýb')}`:'Hotovo bez chyby'):Z.n?'Čo nasleduje?':'Čo spravíš ako prvé?'}</h2>${Z.n?`<ol class="steps">${A.slice(0,Z.n).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+  ${end?`<div class="row" style="margin-top:16px"><button id="znext" class="main">Ďalší algoritmus</button><button id="zagain">Ešte raz</button><button data-topic="${esc(Z.id)}">Otvoriť lekciu</button></div>`:`<div style="margin-top:16px">${Z.o.filter(i=>i>=Z.n).map(i=>`<button class="pick${i===Z.bad?' bad':''}" data-pick="${i}">${esc(A[i])}</button>`).join('')}</div><p class="mute" role="status" style="margin:4px 0 0">${Z.bad>=0?'Toto ešte nie je na rade, skús iný krok.':''}</p>`}</section>`}
+function zpick(i){const Z=S.zr;if(i===Z.n){Z.n++;Z.bad=-1}else{Z.err++;Z.bad=i}viewOrder()}
+
+/* ---------- nahrávanie odpovede (ostáva len v tejto karte) ---------- */
+let REC=null;
+function recStop(){if(REC?.state==='recording')REC.stop()}
+async function rec(b){if(REC?.state==='recording'){recStop();return}const out=b.parentElement.querySelector('.rout');
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),R=new MediaRecorder(st),ch=[];REC=R;R.ondataavailable=e=>ch.push(e.data);
+    R.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.textContent='Nahrať znova';b.classList.remove('main');const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(ch,{type:R.mimeType}));out.replaceChildren(a)};
+    R.start();b.textContent='Zastaviť nahrávanie';b.classList.add('main');out.textContent='Nahrávam…'}
+  catch{out.textContent='Mikrofón nie je dostupný. Povoľ ho v prehliadači, alebo odpovedaj nahlas bez nahrávania.'}}
 
 /* ---------- pomodoro ---------- */
 const PL={15:3,25:5,50:10};
@@ -273,13 +309,14 @@ function pstop(){PO.ph='';PO.left=0;psave();disarm();pview()}
 setInterval(ptick,500);
 
 /* ---------- rýchle opakovanie ---------- */
-function qbuild(){const w=topics().filter(x=>st(x)).flatMap(x=>x.body.map((_,n)=>[x.id,n,Math.random()*(st(x)<3?2:1)])).sort((a,b)=>b[2]-a[2]).slice(0,10);S.qk={q:w,all:w.length,ok:0,open:false,miss:{}}}
+function qbuild(){const p=S.qw?weak():topics().filter(x=>st(x)).flatMap(x=>x.body.map((_,n)=>[x.id,n]));
+  const w=p.map(([i,n])=>[i,n,Math.random()+(bod(i,n)===1?.7:0)]).sort((a,b)=>b[2]-a[2]).slice(0,10);S.qk={q:w,all:w.length,ok:0,open:false,miss:{}}}
 function viewQuick(){if(!S.qk)qbuild();const K=S.qk,c=K.q[0],head='<div class="back"><a href="#'+S.sub+'-prehlad">← Všetky témy</a><span>'+(c?'Ostáva '+K.q.length:'')+'</span></div>';
-  if(!c){const m=Object.keys(K.miss);$('view').innerHTML=head+`<section class="panel"><h2>${K.all?`Na prvýkrát ${K.ok} z ${K.all}`:'Zatiaľ nie je čo opakovať'}</h2><p>${!K.all?'Najprv prejdi aspoň jednu lekciu.':m.length?'K týmto témam sa vráť:':'Výborne, vedel si všetko.'}</p>${m.map(i=>{const x=topics().find(n=>n.id===i);return`<p><a style="color:var(--acc);font-weight:600" href="#v-${S.sub}-${esc(i)}">${esc(lab(x))}</a></p>`}).join('')}${K.all?'<button id="qnew" class="main">Ďalších 10 hesiel</button>':''}</section>`;return}
+  if(!c){const m=Object.keys(K.miss);$('view').innerHTML=head+`<section class="panel"><h2>${K.all?`Na prvýkrát ${K.ok} z ${K.all}`:'Zatiaľ nie je čo opakovať'}</h2><p>${!K.all?S.qw?'Žiadne slabé miesta nemáš.':'Najprv prejdi aspoň jednu lekciu.':m.length?'K týmto témam sa vráť:':'Výborne, všetko správne.'}</p>${m.map(i=>{const x=topics().find(n=>n.id===i);return`<p><a style="color:var(--acc);font-weight:600" href="#v-${S.sub}-${esc(i)}">${esc(lab(x))}</a></p>`}).join('')}${K.all?'<button id="qnew" class="main">Ďalších 10 hesiel</button>':''}</section>`;return}
   const x=topics().find(n=>n.id===c[0]);
   $('view').innerHTML=head+`<article class="card"><div class="front"><span class="num">${esc(lab(x))}</span><h2>${esc(x.body[c[1]][0])}</h2></div>${K.open?'<div class="ans" id="ans"></div><div class="grade" style="grid-template-columns:1fr 1fr"><button id="qno" style="background:var(--nobg);color:var(--no)">Neviem</button><button id="qyes" style="background:var(--okbg);color:var(--ok)">Viem</button></div>':'<div class="reveal"><button id="qshow" class="main">Ukázať odpoveď</button></div>'}</article>`;
   if(K.open)$('ans').append(md(x.body[c[1]][1]));else $('qshow').focus({preventScroll:true})}
-function qrate(ok){const K=S.qk,c=K.q.shift();if(ok){if(!c[3])K.ok++}else{K.miss[c[0]]=1;c[3]=1;K.q.splice(Math.min(3,K.q.length),0,c)}K.open=false;viewQuick()}
+function qrate(ok){const K=S.qk,c=K.q.shift();if(!c[3])setBod(c[0],c[1],ok?2:1);if(ok){if(!c[3])K.ok++}else{K.miss[c[0]]=1;c[3]=1;K.q.splice(Math.min(3,K.q.length),0,c)}K.open=false;viewQuick()}
 
 /* ---------- kartičky ---------- */
 const inDeck=()=>cards().filter(c=>!S.deck[S.sub]||c.deck===S.deck[S.sub]);
@@ -336,10 +373,15 @@ async function drawNow(){
   const N=await load('explain',S.sub);S.draw=['1','2','3','4'].filter(o=>N.some(n=>n.id.startsWith(o+'.'))).map(o=>{const x=rnd(N.filter(n=>n.id.startsWith(o+'.')));return{l:o==='4'?'Praktická úloha':'Okruh '+o,h:x.id+' '+x.t,ex:x.id}});
   S.end=0;viewDraw()}
 function viewDraw(){if(!S.draw)return drawNow();
-  $('view').innerHTML=seg()+`<div class="tools"><button id="again" class="main">Vytiahnuť nové otázky</button>${clock(15)}</div><p>Napíš si osnovu na papier, potom odpovedaj nahlas a až nakoniec otvor odpoveď.</p><div id="ds"></div>`;
+  $('view').innerHTML=seg()+`<div class="tools"><button id="again" class="main">Vytiahnuť nové otázky</button>${clock(15)}</div><p>Napíš si osnovu na papier a odpovedaj nahlas, môžeš sa pri tom nahrať. Potom otvor body a odškrtni, čo naozaj zaznelo.</p><div id="ds"></div>`;
   S.draw.forEach(x=>{const s=document.createElement('section');s.className='card';s.style.marginBottom='18px';s.innerHTML=`<div class="front"><span class="num">${esc(x.l)}</span><h2 style="margin-bottom:12px"></h2></div>`;const f=s.lastElementChild;f.querySelector('h2').append(...md(x.h.replace(/^(\d+)\./,'$1\\.')).firstElementChild.childNodes);
-    const E=data.explain[S.sub].find(n=>n.id===x.ex),d=document.createElement('details');if(!E)return;d.className='call';if(E.id[0]==='4')f.append(md(E.idea));d.innerHTML='<summary>Ukázať body odpovede</summary>';const l=document.createElement('p');l.innerHTML=`<a href="#v-${S.sub}-${esc(x.ex)}">Otvoriť celú lekciu</a>`;d.append(points(E),l);f.append(d);
+    const E=data.explain[S.sub].find(n=>n.id===x.ex),d=document.createElement('details');if(!E)return;d.className='call';if(E.id[0]==='4')f.append(md(E.idea));d.innerHTML='<summary>Ukázať body odpovede</summary>';const l=document.createElement('p');l.innerHTML=`<a href="#v-${S.sub}-${esc(x.ex)}">Otvoriť celú lekciu</a>`;const c=document.createElement('div');E.body.forEach(([h,t],n)=>{const a=document.createElement('label');a.className='chk';const i=document.createElement('input');i.type='checkbox';i.dataset.n=n;const q=document.createElement('div'),k=document.createElement('b');k.textContent=h;q.append(k,md(t));a.append(i,q);c.append(a)});
+    const sv=document.createElement('div');sv.className='row';sv.innerHTML=`<button class="main" data-save="${esc(E.id)}">Vyhodnotiť</button><span role="status"></span>`;const rc=document.createElement('div');rc.innerHTML='<button data-rec="1">Nahrať odpoveď</button><div class="rout mute"></div>';rc.style.marginBottom='12px';
+    d.append(c,sv,l);f.append(rc,d);
     $('ds').append(s)})}
+
+function saveDraw(b){const I=[...b.closest('details').querySelectorAll('.chk input')],k=I.filter(i=>i.checked).length;I.forEach(i=>setBod(b.dataset.save,+i.dataset.n,i.checked?2:1));
+  b.nextElementSibling.textContent=`${k} z ${I.length} bodov. `+(k===I.length?'Výborne.':'Zvyšok nájdeš v slabých miestach.')}
 
 /* ---------- vysvetlenia ---------- */
 const svg=s=>{const f=document.createElement('figure');f.innerHTML=DOMPurify.sanitize(s,{USE_PROFILES:{svg:true}});f.firstElementChild?.classList.add('viz');return f};
@@ -347,7 +389,7 @@ const sayIt=x=>md(x.povedz.join('\n\n')), li=(...n)=>{const e=document.createEle
 const ol=(c,n)=>{const e=document.createElement('ol');e.className=c;e.append(...n);return e};
 const points=x=>ol('pts',x.body.map(([h,t])=>{const k=document.createElement('strong');k.className='k';k.textContent=h;return li(k,md(t))}));
 const box2=(t,src,c)=>{const e=document.createElement('div');e.className='call '+c;const h=document.createElement('div');h.className='ct';h.textContent=t;e.append(h,md(src));return e};
-async function viewEx(){const N=await load('explain',S.sub);if(S.mode!=='vysvetlenia')return;const x=N.find(n=>n.id===S.ex[S.sub])||N[0],i=N.indexOf(x),W=S.sub==='apcd';
+async function viewEx(){const N=await load('explain',S.sub);await load('steps',S.sub).catch(()=>{});if(S.mode!=='vysvetlenia')return;const x=N.find(n=>n.id===S.ex[S.sub])||N[0],i=N.indexOf(x),W=S.sub==='apcd';
   const go=[...['Ďalej: zapamätaj si','Ďalej: skús sám'],''][S.step];
   $('view').innerHTML=`<div class="back"><a href="#${S.sub}-prehlad">← Všetky témy</a><span>${i+1} z ${N.length}</span></div><h2 class="lh">${W?'':esc(x.id)+' '}${esc(x.t)}</h2>
   <div class="st3" role="group" aria-label="Kroky lekcie">${['Pochop','Zapamätaj si','Skús sám'].map((t,n)=>`<button data-step="${n}"${n===S.step?' aria-current="step"':n<S.step?' class="done"':''}>${n+1}. ${t}</button>`).join('')}</div>
@@ -357,8 +399,9 @@ async function viewEx(){const N=await load('explain',S.sub);if(S.mode!=='vysvetl
   if(S.step===0){const d=md(x.idea);d.classList.add('idea');const f=svg(x.svg),c=document.createElement('figcaption');c.append(...(md(x.cap).firstElementChild?.childNodes||[]));f.append(c);const t=document.createElement('div');t.className='two';t.append(f,ol('steps',x.krok.map(k=>li(md(k)))));L.append(d,t)}
   else if(S.step===1){const d=document.createElement('details');d.className='call';d.innerHTML=`<summary>${W?'Celá odpoveď, ako ju napísať':'Celá odpoveď, ako ju povedať'}</summary>`;d.append(sayIt(x));L.append(points(x),box2('Na papier',x.papier,''),box2('Pozor',x.pozor,'warning'),d)}
   else{const p=document.createElement('p');p.className='how';p.textContent=W?'Ku každému heslu napíš na papier 1 až 2 vety. Potom naň ťukni a skontroluj sa.':'Ku každému heslu povedz nahlas 1 až 2 vety. Potom naň ťukni a skontroluj sa.';
-    const all=[...x.body,['Čo nakreslíš na papier',x.papier]];L.append(p,ol('pts',all.map(([h,t],n)=>{const o=S.shown.includes(n),b=document.createElement('button');b.className='cue';b.dataset.cue=n;b.setAttribute('aria-expanded',o);b.append(h);const s=document.createElement('span');s.textContent=o?'skryť':'ukázať';b.append(s);return o?li(b,md(t)):li(b)})));
-    const g=document.createElement('div');g.style.marginTop='18px';g.innerHTML='<p class="gq">Ako ti to išlo?</p><div class="grade gr3"><button id="r0" data-t="1">Neviem</button><button id="r1" data-t="2">Skoro</button><button id="r2" data-t="3">Viem</button></div>';L.append(g)}}
+    const all=[...x.body,['Čo nakreslíš na papier',x.papier]];L.append(p,ol('pts',all.map(([h,t],n)=>{const o=S.shown.includes(n),b=document.createElement('button');b.className='cue';b.dataset.cue=n;b.setAttribute('aria-expanded',o);b.append(h);const s=document.createElement('span');s.textContent=o?'skryť':'ukázať';b.append(s);if(!o)return li(b);if(n===x.body.length)return li(b,md(t));const m=document.createElement('div'),v=bod(x.id,n);m.className='mini';m.innerHTML=`<button class="no" data-b="${n}" data-v="1" aria-pressed="${v===1}">Neviem</button><button class="ok" data-b="${n}" data-v="2" aria-pressed="${v===2}">Viem</button>`;return li(b,md(t),m)})));
+    if(data.steps[S.sub]?.[x.id]){const z=document.createElement('button');z.dataset.zor=x.id;z.textContent='Zoraď kroky tohto postupu';z.style.marginTop='14px';L.append(z)}
+    const g=document.createElement('div');g.style.marginTop='18px';g.innerHTML='<p class="gq">Ako ti išla celá téma?</p><div class="grade gr3"><button id="r0" data-t="1">Neviem</button><button id="r1" data-t="2">Skoro</button><button id="r2" data-t="3">Viem</button></div>';L.append(g)}}
 function rateTopic(r){const x=topics().find(n=>n.id===S.ex[S.sub]);if(!x)return;const o=tk(x),n=r===3?(o?.[2]||0)+1:0,k=daysLeft();let d=r===3?[3,7,16][Math.min(n,3)-1]:1;if(k>1)d=Math.min(d,k-1);
   put('temy',S.sub+x.id,[r,r===1?Date.now()+6e5:day0()+d*DAY,n,o?.[3]||Date.now()]);addDay(1,0);
   const nx=today().q.find(q=>q.id!==x.id);scrollTo(0,0);if(nx)openT(nx.id);else{S.mode='prehlad';go()}}
@@ -372,34 +415,39 @@ async function viewNotes(){const N=await load('notes',S.sub);if(S.mode!=='poznam
   const go=d=>{location.hash=N[i+d].id;scrollTo(0,0)};if($('prev'))$('prev').onclick=()=>go(-1);if($('next'))$('next').onclick=()=>go(1)}
 
 /* ---------- smerovanie ---------- */
-async function render(){facts();pview();
+async function render(){if(S.mode!=='ustna')recStop();facts();pview();
   try{if(!data.cards[S.sub]){$('view').innerHTML='<p>Načítavam…</p>';await load('cards',S.sub)}
     if(S.mode==='prehlad'){await load('explain',S.sub);if(S.mode==='prehlad')viewHome()}else if(S.mode==='karty'){if(!S.queue.length&&!S.hist.length)build();viewCards()}
-    else if(S.mode==='testy')await viewTests();else if(S.mode==='ustna'){await load('explain',S.sub);await viewDraw()}else if(S.mode==='rychle'){await load('explain',S.sub);viewQuick()}else if(S.mode==='vysvetlenia')await viewEx();else await viewNotes()}
+    else if(S.mode==='testy')await viewTests();else if(S.mode==='ustna'){await load('explain',S.sub);await viewDraw()}else if(S.mode==='zorad'){await load('explain',S.sub);await load('steps',S.sub);viewOrder()}else if(S.mode==='rychle'){await load('explain',S.sub);viewQuick()}else if(S.mode==='vysvetlenia')await viewEx();else await viewNotes()}
   catch(e){console.error(e);$('view').innerHTML='<div class="paper"><p>Obsah sa nepodarilo načítať.</p><button id="retry">Skúsiť znova</button></div>';$('retry').onclick=render}}
 async function route(){const h=location.hash.slice(1);
   const vm=/^v-(apcd|aispu|oz)-(.+)$/.exec(h);if(vm){if(vm[1]!==S.sub){S.sub=vm[1];reset()}S.mode='vysvetlenia';const id=decodeURIComponent(vm[2]);if(S.ex[S.sub]!==id||!S.inl){await load('explain',S.sub).catch(()=>{});S.ex[S.sub]=id;fresh(id)}S.inl=true}
   else if(h.startsWith('n-')){for(const s of[S.sub,...Object.keys(SUB)]){const N=await load('notes',s).catch(()=>[]);if(N.some(x=>x.id===h)){if(s!==S.sub){S.sub=s;reset()}S.mode='poznamky';S.note[s]=h;break}}}
-  else{const[a,b]=h.split('-');if(SUB[a]){if(a!==S.sub){S.sub=a;reset()}S.mode=MODES[b]&&b!=='vysvetlenia'&&!(b==='ustna'&&a==='apcd')&&!(b==='testy'&&a==='aispu')?b:'prehlad'}}
+  else{const[a,b]=h.split('-');if(SUB[a]){if(a!==S.sub){S.sub=a;reset()}S.mode=MODES[b]&&b!=='vysvetlenia'&&!(b==='zorad'&&a==='aispu')&&!(b==='ustna'&&a==='apcd')&&!(b==='testy'&&a==='aispu')?b:'prehlad'}}
   if(S.mode!=='vysvetlenia')S.inl=false;
   try{localStorage.setItem('skusky-kde',S.sub+'-'+S.mode)}catch{}
   render()}
-function reset(){S.queue=[];S.hist=[];S.open=false;S.draw=null;S.end=0;S.find='';S.tf='';S.inl=false;S.qk=null}
+function reset(){S.queue=[];S.hist=[];S.open=false;S.draw=null;S.end=0;S.find='';S.tf='';S.inl=false;S.qk=null;S.qw=false;S.zr=null}
 const go=()=>{const h=S.sub+'-'+S.mode;if(location.hash.slice(1)===h)render();else location.hash=h};
 addEventListener('hashchange',route);
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.sub){if(d.sub!==S.sub){S.sub=d.sub;reset();if(S.mode==='vysvetlenia')S.mode='prehlad';if(S.sub==='apcd'&&S.mode==='ustna')S.mode='testy';if(S.sub==='aispu'&&S.mode==='testy')S.mode='ustna'}go()}
+  if(d.sub){if(d.sub!==S.sub){S.sub=d.sub;reset();if(S.mode==='vysvetlenia')S.mode='prehlad';if(S.sub==='aispu'&&S.mode==='zorad')S.mode='prehlad';if(S.sub==='apcd'&&S.mode==='ustna')S.mode='testy';if(S.sub==='aispu'&&S.mode==='testy')S.mode='ustna'}go()}
   else if(d.topic){scrollTo(0,0);openT(d.topic)}
   else if(d.step){S.step=+d.step;S.shown=[];viewEx();scrollTo(0,0)}
   else if(d.cue){const n=+d.cue;S.shown=S.shown.includes(n)?S.shown.filter(q=>q!==n):[...S.shown,n];viewEx().then(()=>document.querySelector(`[data-cue="${n}"]`)?.focus())}
   else if(d.t)rateTopic(+d.t)
+  else if(d.pick)zpick(+d.pick)
+  else if(d.b){setBod(S.ex[S.sub],+d.b,+d.v);viewEx()}
+  else if(d.rec)rec(b)
+  else if(d.save)saveDraw(b)
+  else if(d.zor){zstart(d.zor);S.mode='zorad';go()}
   else if(d.len){PO.len=+d.len;psave();pview()}
-  else if(d.mode){if(d.mode==='rychle')S.qk=null;S.mode=d.mode;S.end=0;go()}
+  else if(d.mode){if(d.mode==='rychle'){S.qk=null;S.qw=!!d.weak}if(d.mode==='zorad')S.zr=null;S.mode=d.mode;S.end=0;go()}
     else({show,undo,skip:()=>{S.queue.push(S.queue.shift());stage()},r0:()=>rate(0),r1:()=>rate(1),r2:()=>rate(2),
-    pstart,ppause,pstop,psnd,qshow:()=>{S.qk.open=true;viewQuick()},qno:()=>qrate(false),qyes:()=>qrate(true),qnew:()=>{S.qk=null;viewQuick()},all:()=>{S.pick='vsetky';build();viewCards()},mix:()=>{S.mix=!S.mix;build();viewCards()},again:drawNow,
+    pstart,ppause,pstop,psnd,qshow:()=>{S.qk.open=true;viewQuick()},qno:()=>qrate(false),qyes:()=>qrate(true),znext:()=>{zstart();viewOrder()},zagain:()=>{zstart(S.zr.id);viewOrder()},qnew:()=>{S.qk=null;viewQuick()},all:()=>{S.pick='vsetky';build();viewCards()},mix:()=>{S.mix=!S.mix;build();viewCards()},again:drawNow,
     run:()=>{S.end=S.end?0:Date.now()+d.min*6e4;b.textContent=S.end?'Zastaviť čas':'Spustiť '+d.min+' minút'}})[b.id]?.()});
-document.addEventListener('change',e=>{const v=e.target.value;({date:()=>{put('nastavenia','termin-'+S.sub,[v]);viewHome()},deck:()=>{S.deck[S.sub]=v;build();stage()},pick:()=>{S.pick=v;build();stage()},test:()=>{S.test[S.sub]=v;S.end=0;viewTests()},note:()=>{location.hash=v}})[e.target.id]?.()});
+document.addEventListener('change',e=>{const v=e.target.value;({zsel:()=>{zstart(v);viewOrder()},date:()=>{put('nastavenia','termin-'+S.sub,[v]);viewHome()},deck:()=>{S.deck[S.sub]=v;build();stage()},pick:()=>{S.pick=v;build();stage()},test:()=>{S.test[S.sub]=v;S.end=0;viewTests()},note:()=>{location.hash=v}})[e.target.id]?.()});
 document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;stage()}else if(e.target.id==='tf'){S.tf=e.target.value;list(today().q[0]||today().nw[0])}});
 document.addEventListener('keydown',e=>{if(S.mode!=='karty'||S.find.trim().length>1||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|SUMMARY/.test(e.target.tagName))return;
   if(e.key===' '&&!(e.target.tagName==='BUTTON'&&e.target.id!=='show')){e.preventDefault();if(!S.open&&S.queue.length)show()}
